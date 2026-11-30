@@ -1,7 +1,14 @@
 import {Controller, Get, Param, ParseIntPipe, Query} from '@nestjs/common';
 import {ProductsService} from "./products.service";
 import {getProductStockDto} from "./dto/product.dto";
-import {ApiBadRequestResponse, ApiNotFoundResponse, ApiOkResponse, ApiOperation, ApiQuery} from "@nestjs/swagger";
+import {
+    ApiBadRequestResponse,
+    ApiNotFoundResponse,
+    ApiOkResponse,
+    ApiOperation,
+    ApiQuery,
+    ApiUnauthorizedResponse
+} from "@nestjs/swagger";
 
 
 @Controller('products')
@@ -30,6 +37,7 @@ export class ProductsController {
             },
         },
     })
+    @ApiUnauthorizedResponse({ description: 'Incorrect ApiKey' })
     @ApiBadRequestResponse({
         description: 'Parameter is not numeric value',
     })

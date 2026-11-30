@@ -18,6 +18,11 @@ async function bootstrap() {
         .setTitle('Agent Connection API')
         .setDescription('API для проверки статуса заказа и остатка товара')
         .setVersion('1.0')
+        .addApiKey(
+            { type: 'apiKey', in: 'header', name: 'x-api-key' },
+            'apiKey',
+        )
+        .addSecurityRequirements('apiKey')
         .build();
 
     SwaggerModule.setup('docs', app, () =>
