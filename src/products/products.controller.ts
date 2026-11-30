@@ -16,7 +16,7 @@ export class ProductsController {
     constructor(private readonly productsService: ProductsService) {}
 
     @Get('getProductStockByProductId')
-    @ApiOperation({ summary: 'Get product stock by id' })
+    @ApiOperation({ summary: 'Get product stock by id', description: 'Requires an API key in the `x-api-key` request header.' })
     @ApiQuery({
         name: 'id',
         required: true,

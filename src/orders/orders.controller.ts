@@ -17,7 +17,7 @@ export class OrdersController {
     ) {}
 
     @Get('getOrderStatusById')
-    @ApiOperation({ summary: 'Get order status' })
+    @ApiOperation({ summary: 'Get order status', description: 'Requires an API key in the `x-api-key` request header.' })
     @ApiQuery({
         name: 'id',
         required: true,

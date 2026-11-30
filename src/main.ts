@@ -23,6 +23,15 @@ async function bootstrap() {
             'apiKey',
         )
         .addSecurityRequirements('apiKey')
+        .addApiKey(
+            {
+                type: 'apiKey',
+                in: 'header',
+                name: 'x-api-key',
+            },
+            'apiKey',
+        )
+        .addSecurityRequirements('apiKey')
         .build();
 
     SwaggerModule.setup('docs', app, () =>
