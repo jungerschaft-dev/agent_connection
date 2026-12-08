@@ -13,7 +13,7 @@ export class OrdersService {
     ) {}
 
     async getOrderStatusById(id: number): Promise<getOrderStatus> {
-        const currentOrder: getOrderStatus = await this.OrderRepository.findOne({where: {id}, select: {status: true}});
+        const currentOrder: getOrderStatus | null = await this.OrderRepository.findOne({where: {id}, select: {status: true}});
         if (!currentOrder) {
             throw new NotFoundException({
                 code: 'ORDER_NOT_FOUND',
