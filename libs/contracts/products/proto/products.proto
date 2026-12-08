@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package products;
+
+service ProductsService {
+  rpc GetProductStock (GetProductStockRequest) returns (GetProductStockResponse);
+}
+
+message GetProductStockRequest {
+  int32 productId = 1;
+}
+
+message GetProductStockResponse {
+  int32 stock = 1;
+  optional int32 statusCode = 2;
+}

@@ -8,13 +8,15 @@
       "target": "es2022",
       "module": "commonjs",
       "moduleResolution": "node",
-      "rootDir": "./src",
-      "outDir": "./build",
+      "baseUrl": "./",
+      "outDir": "./dist",
       "sourceMap": true,
       "esModuleInterop": true,
-//      "strict": true,
       "skipLibCheck": true,
+      "paths": {
+         "@contracts/*": ["libs/contracts/*"],
+         "@common/*": ["libs/common/*"]
+      }
    },
-   "include": ["src/**/*.ts"],
-   "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+   "exclude": ["node_modules", "dist"]
 }
